@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IReV Forensic Audit: Presidential election - 2023-02-25 - Presidential</title><style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+       background: #0d1117; color: #e6edf3; line-height: 1.45; }
+header { background: #161b22; border-bottom: 1px solid #30363d; padding: 28px 20px; }
+header h1 { margin: 0 0 6px; font-size: 26px; }
+header p { margin: 0; color: #9da7b1; max-width: 900px; }
+main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+h2 { margin-top: 36px; font-size: 20px; border-bottom: 1px solid #30363d; padding-bottom: 6px; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+        padding: 14px 18px; min-width: 150px; }
+.card .num { font-size: 26px; font-weight: 700; }
+.card .lbl { color: #9da7b1; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 14px; }
+th, td { border: 1px solid #30363d; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #161b22; }
+tr:nth-child(even) td { background: #11161d; }
+.flag { display: inline-block; border-radius: 4px; padding: 1px 6px; margin: 1px 2px 1px 0;
+        font-size: 12px; font-weight: 600; white-space: nowrap; }
+.flag-anomaly { background: #5a1d1d; color: #ffb4a2; border: 1px solid #8b3232; }
+.flag-integrity { background: #4d3a12; color: #ffd479; border: 1px solid #8a6d1f; }
+.flag-ok { background: #17351f; color: #8fe3a8; border: 1px solid #2c5c39; }
+a { color: #58a6ff; }
+input[type="search"], select { background: #0d1117; color: #e6edf3; border: 1px solid #30363d;
+        border-radius: 6px; padding: 8px 10px; font-size: 14px; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.controls input { flex: 1; min-width: 220px; }
+.small { color: #9da7b1; font-size: 13px; }
+footer { color: #9da7b1; font-size: 13px; padding: 24px 20px; max-width: 1200px; margin: 0 auto; }
+</style></head>
+<body>
+<header><h1>IReV Forensic Audit</h1>
+<p>Uploaded result sheets versus expected polling units for the Presidential election - 2023-02-25 - Presidential
+(election day 2023-02-25), with the camera metadata (EXIF) inside every
+uploaded file checked against what a genuine BVAS capture looks like.
+Source: INEC IReV portal, public data. Generated 2026-12-02 13:03 WAT.</p></header>
+<main>
+<div class="cards">
+  <div class="card"><div class="num">503</div><div class="lbl">Expected polling units (scope)</div></div>
+  <div class="card"><div class="num">387</div><div class="lbl">Uploaded result sheets</div></div>
+  <div class="card"><div class="num">76.9%</div><div class="lbl">Upload rate</div></div>
+  <div class="card"><div class="num">116</div><div class="lbl">Missing uploads</div></div>
+  <div class="card"><div class="num">381</div><div class="lbl">Files examined (EXIF)</div></div>
+  <div class="card"><div class="num">6</div><div class="lbl">Files that failed to process</div></div>
+  <div class="card"><div class="num">28</div><div class="lbl">Captured on BVAS (EMP2920)</div></div>
+  <div class="card"><div class="num">353</div><div class="lbl">Captured on other or unknown devices</div></div>
+</div>
+
+<h2>Device breakdown</h2>
+<table><tr><th>Device model in EXIF</th><th>Files</th><th>Class</th></tr><tr><td>(no device recorded)</td><td>193</td><td>Other device</td></tr><tr><td>Infinix X683</td><td>37</td><td>Other device</td></tr><tr><td>TECNO CG7</td><td>32</td><td>Other device</td></tr><tr><td>EMP2920</td><td>28</td><td>BVAS</td></tr><tr><td>TECNO KF6i</td><td>22</td><td>Other device</td></tr><tr><td>Infinix X665C</td><td>13</td><td>Other device</td></tr><tr><td>TECNO BC2</td><td>12</td><td>Other device</td></tr><tr><td>Infinix X665E</td><td>9</td><td>Other device</td></tr><tr><td>Infinix X697</td><td>8</td><td>Other device</td></tr><tr><td>TECNO LA7</td><td>7</td><td>Other device</td></tr><tr><td>SM-G925V</td><td>5</td><td>Other device</td></tr><tr><td>SM-A127F</td><td>4</td><td>Other device</td></tr><tr><td>TECNO LE6</td><td>3</td><td>Other device</td></tr><tr><td>TECNO KC8</td><td>3</td><td>Other device</td></tr><tr><td>itel S661W</td><td>1</td><td>Other device</td></tr><tr><td>TECNO KE5</td><td>1</td><td>Other device</td></tr><tr><td>TECNO CG6</td><td>1</td><td>Other device</td></tr><tr><td>Infinix X693</td><td>1</td><td>Other device</td></tr><tr><td>2201117SG</td><td>1</td><td>Other device</td></tr></table>
+
+<h2>Anomaly flags</h2>
+<p class="small">Flags from the capture itself: wrong device, capture before polls
+opened, capture before election day, capture more than 48 hours after election day,
+or no usable EXIF at all.</p>
+<table><tr><th>Flag</th><th>Polling units</th></tr><tr><td>NO_EXIF</td><td>193</td></tr><tr><td>NON_BVAS</td><td>160</td></tr><tr><td>LATE_CAPTURE</td><td>54</td></tr><tr><td>GPS_PRESENT</td><td>16</td></tr></table>
+
+<h2>Integrity flags</h2>
+<p class="small">Flags from comparing each file against the reference profile of a
+genuine capture from the same device: missing EXIF structure, disagreeing time
+fields, editor software, a different JPEG quantization fingerprint, or a capture
+time later than the upload time recorded by the portal.</p>
+<table><tr><th>Flag</th><th>Polling units</th></tr><tr><td>TIME_FIELD_MISMATCH</td><td>33</td></tr><tr><td>QUANT_MISMATCH</td><td>15</td></tr><tr><td>SOFTWARE_ANOMALY</td><td>9</td></tr></table>
+
+<h2>Uploaded versus expected by LGA</h2>
+<table><tr><th>Name</th><th>Expected</th><th>Uploaded</th><th>Missing</th><th>Uploaded %</th></tr><tr><td>ABA NORTH</td><td>503</td><td>387</td><td>116</td><td>76.9%</td></tr></table>
+
+<h2>Uploaded versus expected by ward</h2>
+<table><tr><th>Name</th><th>Expected</th><th>Uploaded</th><th>Missing</th><th>Uploaded %</th></tr><tr><td>ARIARIA MARKET</td><td>92</td><td>52</td><td>40</td><td>56.5%</td></tr><tr><td>EZIAMA</td><td>57</td><td>34</td><td>23</td><td>59.6%</td></tr><tr><td>INDUSTRIAL AREA</td><td>45</td><td>45</td><td>0</td><td>100.0%</td></tr><tr><td>OGBOR I</td><td>31</td><td>21</td><td>10</td><td>67.7%</td></tr><tr><td>OGBOR II</td><td>26</td><td>13</td><td>13</td><td>50.0%</td></tr><tr><td>OLD ABA GRA</td><td>36</td><td>23</td><td>13</td><td>63.9%</td></tr><tr><td>OSUSU I</td><td>45</td><td>45</td><td>0</td><td>100.0%</td></tr><tr><td>OSUSU II</td><td>34</td><td>29</td><td>5</td><td>85.3%</td></tr><tr><td>ST.EUGENES BY OKIGWE RD.</td><td>29</td><td>29</td><td>0</td><td>100.0%</td></tr><tr><td>UMUOGOR</td><td>24</td><td>18</td><td>6</td><td>75.0%</td></tr><tr><td>UMUOLA</td><td>43</td><td>43</td><td>0</td><td>100.0%</td></tr><tr><td>URATTA</td><td>41</td><td>35</td><td>6</td><td>85.4%</td></tr></table>
+
+<h2>Polling unit detail</h2>
+<ul><li><a href="lga-3103.html">ABA NORTH, ABIA</a>: 387 of 503 uploaded</li></ul>
+</main>
+<footer>Method and limits are documented in the project README. Original files remain
+on INEC's servers; every polling unit row links to its original document.</footer>
+</body></html>
