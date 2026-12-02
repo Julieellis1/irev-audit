@@ -292,3 +292,29 @@ document.querySelectorAll('[data-sortbar]').forEach(function(bar){
     });
   });
 })();
+
+// Remembered state. A state-scoped page records its own state in
+// localStorage; the top navigation's Flags and Explore links then point
+// at the remembered state's pages, falling back to the first audited
+// state when nothing has been stored yet.
+(function(){
+  function suffixFor(slug){
+    var st=window.IREV_STATES||[];
+    for(var i=0;i<st.length;i++){ if(st[i].slug===slug) return st[i].suffix; }
+    return null;
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var slug=document.body.getAttribute('data-state-slug')||'';
+    if(slug){ try{ localStorage.setItem('irev_state_slug',slug); }catch(e){} }
+    if(!slug){ try{ slug=localStorage.getItem('irev_state_slug')||''; }catch(e){} }
+    var states=window.IREV_STATES||[];
+    if(!slug&&states.length) slug=states[0].slug;
+    var sfx=suffixFor(slug);
+    if(sfx===null) sfx='';
+    var targets={flags:'flags'+sfx+'.html', explore:'explore'+sfx+'.html'};
+    document.querySelectorAll('a[data-navlink]').forEach(function(a){
+      var t=a.getAttribute('data-navlink');
+      if(targets[t]) a.setAttribute('href',targets[t]);
+    });
+  });
+})();

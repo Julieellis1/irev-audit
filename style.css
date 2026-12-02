@@ -113,6 +113,9 @@ body{padding-bottom:70px}
 
 .only-desk{display:none}
 .padx{padding:0 16px}
+.spick{display:flex;gap:8px;flex-wrap:wrap}
+.spick a{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:22px;border:1px solid #2A323D;background:#151A21;font-size:13.5px;font-weight:600;color:#C5CED8;text-decoration:none}
+.spick a.on{background:#1B2D4A;color:#CFE3FF;border-color:#2A4A7F}
 #tab-devices{display:none}
 @media (min-width:1024px){
   .only-desk{display:block}
