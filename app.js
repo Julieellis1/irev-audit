@@ -318,3 +318,27 @@ document.querySelectorAll('[data-sortbar]').forEach(function(bar){
     });
   });
 })();
+
+// Places sidebar toggle (desktop sidebar). The header button collapses
+// and expands the places list; the caret rotates to show the state and
+// the choice persists in localStorage under irev_places.
+(function(){
+  document.addEventListener('DOMContentLoaded',function(){
+    var wrap=document.querySelector('.places');
+    if(!wrap) return;
+    var btn=wrap.querySelector('.places-toggle');
+    if(!btn) return;
+    function apply(open){
+      wrap.classList.toggle('closed',!open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    }
+    var stored=null;
+    try{ stored=localStorage.getItem('irev_places'); }catch(e){}
+    apply(stored!=='closed');
+    btn.addEventListener('click',function(){
+      var open=wrap.classList.contains('closed');
+      apply(open);
+      try{ localStorage.setItem('irev_places',open?'open':'closed'); }catch(e){}
+    });
+  });
+})();
