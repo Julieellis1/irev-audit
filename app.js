@@ -22,11 +22,11 @@ function secondChips(u){
 function checkRow(ok,label,result){
   var badge=ok?'<span class="badge ok">'+CHECK+'</span>':'<span class="badge bad">'+ALERT+'</span>';
   return '<div class="kv" style="justify-content:flex-start;min-height:60px">'+badge+
-    '<span style="flex:1;color:#EAEEF3;font-size:15px">'+esc(label)+'</span>'+
+    '<span style="flex:1;color:#181C20;font-size:15px">'+esc(label)+'</span>'+
     '<span style="font-size:13px">'+esc(result)+'</span></div>';
 }
-var CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7ADDBC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"></path></svg>';
-var ALERT='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7A398" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v8M12 18v.01"></path></svg>';
+var CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#006194" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"></path></svg>';
+var ALERT='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E02928" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v8M12 18v.01"></path></svg>';
 
 function detailHTML(u, meta){
   var h='';
@@ -45,11 +45,11 @@ function detailHTML(u, meta){
     if(u.pk==='pdf'){
       h+='<iframe title="Result sheet" loading="lazy" src="'+esc(u.doc)+'" style="width:100%;height:430px;border:0;background:#fff"></iframe>';
     } else if(u.pk==='jpg'){
-      h+='<img alt="Result sheet" loading="lazy" src="'+esc(u.prev)+'" style="width:100%;display:block;background:#1A2028">';
+      h+='<img alt="Result sheet" loading="lazy" src="'+esc(u.prev)+'" style="width:100%;display:block;background:#F1F4FA">';
     } else {
       h+='<div style="padding:16px" class="small">No preview available for this file.</div>';
     }
-    h+='<div style="padding:14px 16px;border-top:1px solid #232B35">';
+    h+='<div style="padding:14px 16px;border-top:1px solid #DBE3EE">';
     if(u.doc) h+='<a class="btn pri" href="'+esc(u.doc)+'" target="_blank" rel="noopener">Open original on IReV</a>';
     h+='<p class="small" style="margin:10px 0 0">The original file stays on INEC\u2019s server.</p></div></div></section>';
     // Capture details
@@ -83,9 +83,9 @@ function detailHTML(u, meta){
     h+='</div></section>';
     // Timeline
     h+='<section class="detailsec"><div class="shead"><h2>Timeline</h2></div><div class="card" style="padding:16px 16px 4px">';
-    h+=tlRow('#A0ABB8','Election day','25 Feb 2023',true);
-    h+=tlRow('#E8B04A','Photo captured', u.cap?(u.cap+(u.rel?' \u00B7 '+u.rel:'')):'Not recorded', !!u.up);
-    h+=tlRow('#74AEFF','Uploaded to IReV', u.up||'Not recorded', false);
+    h+=tlRow('#707881','Election day','25 Feb 2023',true);
+    h+=tlRow('#D97707','Photo captured', u.cap?(u.cap+(u.rel?' \u00B7 '+u.rel:'')):'Not recorded', !!u.up);
+    h+=tlRow('#3198DC','Uploaded to IReV', u.up||'Not recorded', false);
     h+='</div></section>';
   }
   if(u.st==='failed'||!u.u){ /* close the capture check section for these states */ h+='</section>'; }
@@ -101,9 +101,9 @@ function detailHTML(u, meta){
 function tlRow(color,title,sub,line){
   return '<div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center">'+
   '<span style="width:12px;height:12px;border-radius:6px;background:'+color+';margin-top:4px"></span>'+
-  (line?'<span style="flex:1;width:2px;background:#2A323D;margin:4px 0"></span>':'')+
+  (line?'<span style="flex:1;width:2px;background:#DBE3EE;margin:4px 0"></span>':'')+
   '</div><div style="padding-bottom:18px"><div style="font-weight:600">'+esc(title)+'</div>'+
-  '<div class="num" style="font-size:13px;color:#A0ABB8">'+esc(sub)+'</div></div></div>';
+  '<div class="num" style="font-size:13px;color:#707881">'+esc(sub)+'</div></div></div>';
 }
 
 /* Ward page */
@@ -132,14 +132,14 @@ function tlRow(color,title,sub,line){
     var sc=secondChips(u);
     return '<a class="prow" href="#pu-'+u.c+'" data-code="'+u.c+'">'+
       '<div style="display:flex;align-items:flex-start;gap:12px"><div style="flex:1;min-width:0">'+
-      '<div style="font-weight:600">'+esc(u.n)+'</div><div class="num" style="font-size:13px;color:#A0ABB8">'+esc(u.c)+'</div></div>'+
+      '<div style="font-weight:600">'+esc(u.n)+'</div><div class="num" style="font-size:13px;color:#707881">'+esc(u.c)+'</div></div>'+
       statusChip(u)+'</div>'+(sc.length?'<div class="fl">'+sc.join('')+'</div>':'')+'</a>';
   }
   function trHTML(u){
     var fl=flagChips(u);
     var dev=u.u?(u.st==='failed'?'Not examined':(u.dc||'None recorded')):'None';
     return '<tr data-code="'+u.c+'" style="cursor:pointer"><td><div style="font-weight:600">'+esc(u.n)+'</div>'+
-      '<div class="num" style="font-size:13px;color:#A0ABB8">'+esc(u.c)+'</div></td>'+
+      '<div class="num" style="font-size:13px;color:#707881">'+esc(u.c)+'</div></td>'+
       '<td>'+(u.u?'Uploaded':'Not uploaded')+'</td><td>'+esc(dev)+'</td>'+
       '<td>'+(fl.length?'<div class="fl" style="margin:0">'+fl.join('')+'</div>':'None')+'</td></tr>';
   }
@@ -225,7 +225,7 @@ function tlRow(color,title,sub,line){
       }
       return '<a class="prow" href="ward-'+u.wid+'.html#pu-'+u.c+'"><div style="display:flex;align-items:flex-start;gap:12px">'+
         '<div style="flex:1;min-width:0"><div style="font-weight:600">'+esc(u.n)+'</div>'+
-        '<div class="num" style="font-size:13px;color:#A0ABB8">'+esc(u.c)+' \u00B7 '+esc(u.w)+', '+esc(u.l)+'</div></div>'+
+        '<div class="num" style="font-size:13px;color:#707881">'+esc(u.c)+' \u00B7 '+esc(u.w)+', '+esc(u.l)+'</div></div>'+
         (u.u?chip('ok','Uploaded'):chip('mi','Not uploaded'))+'</div>'+
         (chips.length?'<div class="fl">'+chips.join('')+'</div>':'')+'</a>';
     }).join('')||'<div style="padding:16px" class="small">No polling units match these filters.</div>';
@@ -341,4 +341,52 @@ document.querySelectorAll('[data-sortbar]').forEach(function(bar){
       try{ localStorage.setItem('irev_places',open?'open':'closed'); }catch(e){}
     });
   });
+})();
+
+
+/* State comparison trio (index page): three audited states benchmarked
+   on upload rate, BVAS share, late capture share and quantization
+   mismatch share, drawn as CSS bars from the embedded figures. */
+(function(){
+  var dataEl=document.getElementById('compare-data');
+  if(!dataEl) return;
+  var STATES=JSON.parse(dataEl.textContent);
+  var COLORS=['#3198DC','#FE932C','#E02928'];
+  var NAMES=['State A (Sky Blue)','State B (Gold)','State C (Red)'];
+  var METRICS=[
+    {k:'rate',label:'Upload rate',fmt:function(v){return v.toFixed(1)+'%'}},
+    {k:'bvas_share',label:'BVAS share of examined',fmt:function(v){return v.toFixed(1)+'%'}},
+    {k:'late_share',label:'Late capture share of uploaded',fmt:function(v){return v.toFixed(1)+'%'}},
+    {k:'quant_share',label:'Quantization mismatch share of examined',fmt:function(v){return v.toFixed(1)+'%'}},
+  ];
+  var sels=[0,1,2].map(function(i){ return document.getElementById('cmp-sel-'+i); });
+  function render(){
+    var chosen=sels.map(function(s){ return STATES[parseInt(s.value,10)]; });
+    METRICS.forEach(function(m){
+      var host=document.getElementById('cmp-'+m.k);
+      if(!host) return;
+      host.innerHTML=chosen.map(function(st,i){
+        var v=st[m.k];
+        return '<div class="cmpbar"><div style="display:flex;justify-content:space-between;gap:10px">'+
+          '<span style="font-weight:600">'+esc(st.name)+'</span>'+
+          '<span class="num" style="font-weight:600">'+m.fmt(v)+'</span></div>'+
+          '<div class="bar"><div style="width:'+Math.min(100,v).toFixed(1)+'%;background:'+COLORS[i]+'"></div></div></div>';
+      }).join('');
+    });
+    var tbl=document.getElementById('cmp-counts');
+    if(tbl){
+      var rows=[['Polling units expected','expected'],['Uploaded','uploaded'],
+                ['Files examined','examined'],['Captured on BVAS','bvas'],
+                ['Flagged polling units','flagged']];
+      tbl.innerHTML=rows.map(function(r){
+        return '<tr><td>'+r[0]+'</td>'+chosen.map(function(st){
+          return '<td class="num">'+Number(st[r[1]]).toLocaleString()+'</td>'; }).join('')+'</tr>';
+      }).join('');
+      var head=document.getElementById('cmp-head');
+      if(head) head.innerHTML='<th>Metric</th>'+chosen.map(function(st){
+        return '<th>'+esc(st.name)+'</th>'; }).join('');
+    }
+  }
+  sels.forEach(function(s){ if(s) s.addEventListener('change',render); });
+  render();
 })();
