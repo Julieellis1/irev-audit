@@ -17,7 +17,7 @@
 <div class="topbar"><div class="crumbs"><a href="index.html">Nigeria</a><span aria-hidden="true">›</span><b>Method and limits</b></div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 
-<span class="small">Updated 3 Dec 2026, 23:26 WAT</span>
+<span class="small">Updated 4 Dec 2026, 00:07 WAT</span>
 <a class="btn" href="explore.html" data-navlink="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg> Filters</a>
 
 </div></div>
@@ -62,6 +62,12 @@
 </div></div>
 </section>
 <section class="sec">
+<div class="shead"><h2>The four checks in plain language</h2></div>
+<div class="card"><div class="list">
+<div class="kv"><span class="mono" style="color:#006194">01</span><span style="text-align:left;font-weight:500;flex:1">Upload: was a result sheet uploaded for this polling unit at all.</span></div><div class="kv"><span class="mono" style="color:#006194">02</span><span style="text-align:left;font-weight:500;flex:1">Capture device: camera metadata (EXIF) compared with what a genuine BVAS capture looks like.</span></div><div class="kv"><span class="mono" style="color:#006194">03</span><span style="text-align:left;font-weight:500;flex:1">Timing: captured before polls opened, before election day, more than 48 hours after it, or later than the recorded upload time.</span></div><div class="kv"><span class="mono" style="color:#006194">04</span><span style="text-align:left;font-weight:500;flex:1">File integrity: missing EXIF structure, time fields that disagree, editing software, or a different JPEG fingerprint.</span></div>
+</div></div>
+</section>
+<section class="sec">
 <div class="shead"><h2>Evidence handling</h2></div>
 <div class="card" style="padding:16px"><p style="margin:0">Every uploaded file is downloaded once, examined, and hashed (SHA-256) with its full camera metadata stored in the audit database; the download is then deleted. The exception is evidence worth holding: a file is retained locally only when its polling unit carries one of the strongest flags (a non-BVAS capture, a capture before election day, or a capture before polls opened). Captures flagged before election day or before polls opened always keep their original bytes, in every state. For other retained files, Abia, Adamawa and Lagos hold the original files, while Imo and later states hold a heavily compressed WebP derivative of the sheet photo (quality 55, longest side capped at 1600 pixels, typically a tenth of the original size or less). The database records every original file's SHA-256 and its INEC address either way, so the true original can always be pulled again from INEC and verified against the recorded hash. Retained counts per state are in the facts table below. Everything else stays reachable at its INEC address from each polling unit page.</p></div>
 </section>
@@ -95,11 +101,12 @@
 <div class="row" style="align-items:flex-start"><span class="badge bad" style="margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E02928" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v8M12 18v.01"></path></svg></span><div style="flex:1;min-width:0"><div style="font-weight:600">Device clocks can be wrong</div><div style="font-size:13.5px;color:#3F4850;margin-top:2px">Capture times are whatever the capturing device&#x27;s clock said. A wrong clock produces a wrong timestamp without any intent. Times are read as West Africa Time (UTC+1); upload times come from the timestamp embedded in the document filename on INEC&#x27;s servers.</div></div></div>
 </div></div>
 </section>
-<div class="foot">Generated 3 Dec 2026, 23:26 WAT · Source: INEC IReV portal, public data. Original files stay on INEC's servers.</div>
+<div class="foot">Generated 4 Dec 2026, 00:07 WAT · Source: INEC IReV portal, public data. Original files stay on INEC's servers.</div>
 </main>
 </div>
 </div>
 <nav class="nav" aria-label="Primary"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Overview</span></a><a href="explore.html" data-navlink="explore"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg><span>Explore</span></a><a href="flags.html" data-navlink="flags"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"></path></svg><span>Flags</span></a><a href="method.html" class="on" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>Method</span></a></nav>
 <script>window.IREV_STATES=[{"slug": "abia", "suffix": "", "name": "Abia"}, {"slug": "adamawa", "suffix": "-adamawa", "name": "Adamawa"}, {"slug": "lagos", "suffix": "-lagos", "name": "Lagos"}, {"slug": "imo", "suffix": "-imo", "name": "Imo"}, {"slug": "fct", "suffix": "-fct", "name": "FCT Abuja"}, {"slug": "niger", "suffix": "-niger", "name": "Niger"}, {"slug": "plateau", "suffix": "-plateau", "name": "Plateau"}, {"slug": "benue", "suffix": "-benue", "name": "Benue"}, {"slug": "kogi", "suffix": "-kogi", "name": "Kogi"}, {"slug": "kwara", "suffix": "-kwara", "name": "Kwara"}, {"slug": "nasarawa", "suffix": "-nasarawa", "name": "Nasarawa"}, {"slug": "ekiti", "suffix": "-ekiti", "name": "Ekiti"}, {"slug": "ogun", "suffix": "-ogun", "name": "Ogun"}, {"slug": "ondo", "suffix": "-ondo", "name": "Ondo"}, {"slug": "osun", "suffix": "-osun", "name": "Osun"}];</script>
 <script src="app.js"></script>
+
 </body></html>

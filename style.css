@@ -150,3 +150,38 @@ body{padding-bottom:70px}
   .brandhead{padding:22px 0 2px}
   #tab-devices{display:block}
 }
+
+.bandchip{margin-left:2px}
+.cv{position:relative;height:260px;padding:8px 8px 4px}
+.cv--tall{height:340px}
+.cv--d{height:230px}
+.dashgrid{display:grid;gap:16px}
+@media (min-width:1024px){.dashgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashgrid .span2{grid-column:span 2}}
+.chartcard{padding:16px 16px 10px}
+.chartcard .lbl{margin-bottom:2px}
+.chartcard .sub{font-size:13px;color:#3F4850;margin:0 0 6px}
+.xscroll{overflow-x:auto}
+.xin{min-width:100%}
+.tmap{display:grid;grid-template-columns:repeat(7,minmax(40px,1fr));gap:3px}
+.tile{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:6px;font-family:'Spline Sans Mono',ui-monospace,monospace;font-size:10.5px;font-weight:600;border:1px solid #DBE3EE;background:#EBEEF4;color:#707881;text-align:center;padding:2px}
+a.tile{color:#FFFFFF;border-color:transparent}
+.pendgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pend{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:3px 11px;border-radius:9999px;border:1px dashed #BFC7D2;background:#FFFFFF;font-size:13px;color:#3F4850}
+.pend b{color:#181C20}
+.cpick{display:flex;flex-wrap:wrap;gap:8px}
+.cpick button{min-height:40px;padding:0 14px;border-radius:9999px;border:1px solid #BFC7D2;background:#FFFFFF;font-size:13px;font-weight:600;color:#3F4850}
+.cpick button.on{background:#006194;color:#FFFFFF;border-color:#006194}
+.cpick button:disabled{opacity:.45;cursor:default}
+.smulti{display:grid;gap:14px}
+@media (min-width:1024px){.smulti{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.smrow{margin-top:8px}
+.smrow .bar{position:relative;height:10px;border-radius:5px;background:#E5E8EE;margin-top:4px}
+.smrow .bar>div{height:100%;border-radius:5px}
+.smrow .avg{position:absolute;top:-3px;width:2px;height:16px;background:#181C20}
+.hmtbl{border-collapse:collapse;width:100%}
+.hmtbl th,.hmtbl td{padding:6px 7px;font-size:11.5px;border-bottom:1px solid #EBEEF4;text-align:right;white-space:nowrap}
+.hmtbl th:first-child,.hmtbl td:first-child{text-align:left;position:sticky;left:0;background:#FFFFFF;font-weight:600}
+.hmtbl thead th{font-family:'Spline Sans Mono',ui-monospace,monospace;font-size:10.5px;color:#3F4850;border-bottom:1px solid #DBE3EE}
+.dirtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.dirtools .seg{flex:none}
+.dirtools input[type=search]{flex:1 1 200px;width:auto}
