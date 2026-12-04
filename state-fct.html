@@ -2,6 +2,16 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FCT Abuja · IReV Forensic Audit</title>
+<meta name="description" content="A polling unit by polling unit forensic audit of the 2023 Presidential election results on INEC's IReV portal, built only from INEC's own files.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IReV Forensic Audit">
+<meta property="og:title" content="FCT Abuja · IReV Forensic Audit">
+<meta property="og:description" content="Every result sheet INEC uploaded, examined: the device that captured each sheet, when it was photographed, and the integrity flags the file itself carries.">
+<meta property="og:image" content="https://irev.dpdns.org/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FCT Abuja · IReV Forensic Audit">
+<meta name="twitter:description" content="Every result sheet INEC uploaded, examined. A forensic audit of the 2023 Presidential election results on the IReV portal, from INEC's own files.">
+<meta name="twitter:image" content="https://irev.dpdns.org/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -17,7 +27,7 @@
 <div class="topbar"><div class="crumbs"><a href="index.html">Nigeria</a><span aria-hidden="true">›</span><b>FCT Abuja</b></div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <span class="chip in">FCT Abuja State</span>
-<span class="small">Updated 4 Dec 2026, 13:37 WAT</span>
+<span class="small">Updated 4 Dec 2026, 14:10 WAT</span>
 <a class="btn" href="explore-fct.html" data-navlink="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg> Filters</a>
 <a class="btn pri" href="fct-polling-units.csv" download>Export CSV</a>
 </div></div>
@@ -119,7 +129,7 @@
 <thead><tr><th>Local government</th><th>Expected</th><th>Uploaded</th><th>Missing</th><th>Upload rate</th><th>BVAS share</th><th>Flagged</th></tr></thead>
 <tbody id="lgalist"><tr data-name="Abaji" data-rate="99.26" data-missing="1" data-flagged="124"><td><a class="link" href="lga-3378.html">Abaji</a></td><td class="num">135</td><td class="num">134</td><td class="num">1</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:99.3%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">99.3%</span></div></td><td class="num">34.4%</td><td class="num">124</td></tr><tr data-name="Bwari" data-rate="99.79" data-missing="1" data-flagged="465"><td><a class="link" href="lga-3379.html">Bwari</a></td><td class="num">485</td><td class="num">484</td><td class="num">1</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:99.8%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">99.8%</span></div></td><td class="num">10.5%</td><td class="num">465</td></tr><tr data-name="Gwagwalada" data-rate="99.11" data-missing="3" data-flagged="320"><td><a class="link" href="lga-3380.html">Gwagwalada</a></td><td class="num">338</td><td class="num">335</td><td class="num">3</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:99.1%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">99.1%</span></div></td><td class="num">74.0%</td><td class="num">320</td></tr><tr data-name="Kuje" data-rate="94.66" data-missing="14" data-flagged="225"><td><a class="link" href="lga-3381.html">Kuje</a></td><td class="num">262</td><td class="num">248</td><td class="num">14</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:94.7%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">94.7%</span></div></td><td class="num">62.4%</td><td class="num">225</td></tr><tr data-name="Kwali" data-rate="97.51" data-missing="5" data-flagged="170"><td><a class="link" href="lga-3382.html">Kwali</a></td><td class="num">201</td><td class="num">196</td><td class="num">5</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:97.5%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">97.5%</span></div></td><td class="num">77.5%</td><td class="num">170</td></tr><tr data-name="Municipal" data-rate="97.50" data-missing="35" data-flagged="1278"><td><a class="link" href="lga-3383.html">Municipal</a></td><td class="num">1,401</td><td class="num">1,366</td><td class="num">35</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:97.5%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">97.5%</span></div></td><td class="num">35.0%</td><td class="num">1,278</td></tr></tbody></table></div>
 </section>
-<div class="foot">Generated 4 Dec 2026, 13:37 WAT · Source: INEC IReV portal, public data. Original files stay on INEC's servers.</div>
+<div class="foot">Generated 4 Dec 2026, 14:10 WAT · Source: INEC IReV portal, public data. Original files stay on INEC's servers.</div>
 </main>
 </div>
 </div>
