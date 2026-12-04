@@ -1,0 +1,6 @@
+services:
+  irev-site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
