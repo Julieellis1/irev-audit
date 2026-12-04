@@ -3,7 +3,7 @@
   "title": "IReV Forensic Audit",
   "election": "2023 Presidential election",
   "election_day": "25 Feb 2023",
-  "updated": "4 Dec 2026, 14:14 WAT",
+  "updated": "4 Dec 2026, 14:20 WAT",
   "source": "INEC IReV portal, public data. Original files stay on INEC's servers."
  },
  "national": {
@@ -11,7 +11,7 @@
   "uploaded": 167443,
   "missing": 9403,
   "upload_rate": 94.7,
-  "states_audited": 24,
+  "states_audited": 25,
   "states_total": 37
  },
  "audited_states": [
@@ -19586,6 +19586,270 @@
      "files": 1178
     }
    ]
+  },
+  {
+   "state": "Gombe",
+   "slug": "gombe",
+   "state_file": "state-gombe.html",
+   "flags_file": "flags-gombe.html",
+   "explore_file": "explore-gombe.html",
+   "lgas": 11,
+   "expected": 2988,
+   "uploaded": 2985,
+   "upload_rate": 99.9,
+   "flagged": 2964,
+   "examined": 2983,
+   "failed": 2,
+   "bvas_reference_files": 309,
+   "modal_fingerprint_share": 68,
+   "evidence_retained": 75,
+   "bvas_captures": 309,
+   "other_device": 2674,
+   "no_device": 2599,
+   "flags": {
+    "NO_EXIF": {
+     "count": 2598,
+     "pct": 87.0
+    },
+    "NON_BVAS": {
+     "count": 75,
+     "pct": 2.5
+    },
+    "LATE_CAPTURE": {
+     "count": 209,
+     "pct": 7.0
+    },
+    "GPS_PRESENT": {
+     "count": 255,
+     "pct": 8.5
+    },
+    "PRE_POLL_CAPTURE": {
+     "count": 0,
+     "pct": 0.0
+    },
+    "PRE_ELECTION_CAPTURE": {
+     "count": 0,
+     "pct": 0.0
+    },
+    "QUANT_MISMATCH": {
+     "count": 100,
+     "pct": 3.4
+    },
+    "TIME_FIELD_MISMATCH": {
+     "count": 0,
+     "pct": 0.0
+    },
+    "SOFTWARE_ANOMALY": {
+     "count": 1,
+     "pct": 0.0
+    },
+    "EXIF_PROFILE_MISMATCH": {
+     "count": 0,
+     "pct": 0.0
+    },
+    "UPLOAD_CAPTURE_GAP": {
+     "count": 13,
+     "pct": 0.4
+    }
+   },
+   "lga_breakdown": [
+    {
+     "lga": "Akko",
+     "lga_file": "lga-3384.html",
+     "expected": 468,
+     "uploaded": 468,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 5.3
+    },
+    {
+     "lga": "Balanga",
+     "lga_file": "lga-3385.html",
+     "expected": 254,
+     "uploaded": 254,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Billiri",
+     "lga_file": "lga-3386.html",
+     "expected": 202,
+     "uploaded": 202,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 0.5
+    },
+    {
+     "lga": "Dukku",
+     "lga_file": "lga-3387.html",
+     "expected": 260,
+     "uploaded": 260,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 28.5
+    },
+    {
+     "lga": "Funakaye",
+     "lga_file": "lga-3388.html",
+     "expected": 258,
+     "uploaded": 258,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 10.1
+    },
+    {
+     "lga": "Gombe",
+     "lga_file": "lga-3389.html",
+     "expected": 408,
+     "uploaded": 405,
+     "missing": 3,
+     "upload_rate": 99.3,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Kaltungo",
+     "lga_file": "lga-3390.html",
+     "expected": 247,
+     "uploaded": 247,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 33.9
+    },
+    {
+     "lga": "Kwami",
+     "lga_file": "lga-3391.html",
+     "expected": 237,
+     "uploaded": 237,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Nafada",
+     "lga_file": "lga-3392.html",
+     "expected": 131,
+     "uploaded": 131,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 0.8
+    },
+    {
+     "lga": "Shongom",
+     "lga_file": "lga-3393.html",
+     "expected": 122,
+     "uploaded": 122,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 0.8
+    },
+    {
+     "lga": "YALMALTU/ Deba",
+     "lga_file": "lga-3394.html",
+     "expected": 401,
+     "uploaded": 401,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 24.4
+    }
+   ],
+   "device_models": [
+    {
+     "model": "EMP2920 (BVAS)",
+     "class": "BVAS",
+     "files": 309
+    },
+    {
+     "model": "Blackview A55 Pro",
+     "class": "Other device",
+     "files": 23
+    },
+    {
+     "model": "Samsung SM-N960F",
+     "class": "Other device",
+     "files": 14
+    },
+    {
+     "model": "TECNO CD6j",
+     "class": "Other device",
+     "files": 10
+    },
+    {
+     "model": "Xiaomi 220233L2G",
+     "class": "Other device",
+     "files": 10
+    },
+    {
+     "model": "itel P32",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "Infinix X6816",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "itel P661W",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Samsung SM-G960F",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Infinix X650",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Infinix X657C",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Infinix PR652B",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO CE7j",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO KC8",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO KF6i",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO LB7",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-A325F",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-F926B",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "No device recorded",
+     "class": "No EXIF",
+     "files": 2599
+    }
+   ]
   }
  ],
  "pending_states": [
@@ -19600,10 +19864,6 @@
   {
    "state": "Enugu",
    "lgas": 17
-  },
-  {
-   "state": "Gombe",
-   "lgas": 11
   },
   {
    "state": "Jigawa",
