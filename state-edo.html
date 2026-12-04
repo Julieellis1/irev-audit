@@ -17,7 +17,7 @@
 <div class="topbar"><div class="crumbs"><a href="index.html">Nigeria</a><span aria-hidden="true">›</span><b>Edo</b></div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <span class="chip in">Edo State</span>
-<span class="small">Updated 4 Dec 2026, 07:34 WAT</span>
+<span class="small">Updated 4 Dec 2026, 08:49 WAT</span>
 <a class="btn" href="explore-edo.html" data-navlink="explore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg> Filters</a>
 <a class="btn pri" href="edo-polling-units.csv" download>Export CSV</a>
 </div></div>
@@ -30,6 +30,64 @@
 <main class="main">
 
 <div class="padx" style="margin-top:14px"><div class="lbl" style="margin-bottom:8px">State</div><div class="spick" role="group" aria-label="Choose a state"><a href="state.html">Abia</a><a href="state-adamawa.html">Adamawa</a><a href="state-lagos.html">Lagos</a><a href="state-imo.html">Imo</a><a href="state-fct.html">FCT Abuja</a><a href="state-niger.html">Niger</a><a href="state-plateau.html">Plateau</a><a href="state-benue.html">Benue</a><a href="state-kogi.html">Kogi</a><a href="state-kwara.html">Kwara</a><a href="state-nasarawa.html">Nasarawa</a><a href="state-ekiti.html">Ekiti</a><a href="state-ogun.html">Ogun</a><a href="state-ondo.html">Ondo</a><a href="state-osun.html">Osun</a><a href="state-oyo.html">Oyo</a><a href="state-akwa-ibom.html">Akwa Ibom</a><a href="state-bayelsa.html">Bayelsa</a><a href="state-cross-river.html">Cross River</a><a href="state-delta.html">Delta</a><a href="state-edo.html" class="on" aria-current="true">Edo</a></div></div>
+
+<section class="sec">
+<div class="shead"><h2>Ask the audit</h2><span class="small">Scoped to Edo unless your question names another state</span></div>
+<div class="card" style="padding:16px">
+<form class="askform" data-ask data-state-hint="Edo">
+<input type="text" maxlength="300" placeholder="Ask about Edo: e.g. Which LGA in Edo has the most missing sheets?" aria-label="Ask a question about the audit">
+<button class="btn pri" type="submit">Ask</button>
+</form>
+<div class="askres" data-ask-res aria-live="polite"></div>
+<p class="small" style="margin:12px 0 0">Answers are computed from the audit database. The filters behind every answer are shown with it, so the figure can be checked against these pages.</p>
+</div>
+</section>
+
+<script>
+(function(){
+  var form=document.querySelector('[data-ask]');
+  if(!form){return;}
+  var input=form.querySelector('input');
+  var btn=form.querySelector('button');
+  var res=form.parentNode.querySelector('[data-ask-res]');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(n){return Number(n).toLocaleString('en-NG');}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var q=input.value.trim();
+    if(!q){return;}
+    btn.disabled=true; btn.textContent='Asking\u2026';
+    res.innerHTML='<p class="small" style="margin:0">Checking the audit database\u2026</p>';
+    var payload={question:q};
+    var hint=form.getAttribute('data-state-hint');
+    if(hint){payload.state_hint=hint;}
+    fetch('https://irevstats.dpdns.org/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!d.supported){
+        res.innerHTML='<p style="margin:0"><b>Not covered:</b> '+esc(d.reason||'That question is outside what the audit data can answer.')+'</p>';
+        return;
+      }
+      var h='<h3>'+esc(d.headline)+'</h3>';
+      h+='<div class="lbl">Filters used</div><div class="fl">'+(d.filters_text||[]).map(function(t){return '<span class="chip in">'+esc(t)+'</span>';}).join('')+'</div>';
+      var c=d.counts||{};
+      h+='<p class="small" style="margin-top:12px">Matching units: <b>'+fmt(d.total_matching)+'</b> \u00b7 Scope: '+fmt(c.scope_expected)+' expected, '+fmt(c.scope_uploaded)+' uploaded, '+fmt(c.scope_missing)+' missing, '+fmt(c.scope_examined)+' examined, '+fmt(c.scope_failed)+' failed to process.</p>';
+      if(c.groups&&c.groups.length){
+        h+='<div class="lbl" style="margin-top:10px">Breakdown</div><ol class="askgroups">'+c.groups.slice(0,10).map(function(g){return '<li>'+esc(g.label)+': <b>'+fmt(g.count)+'</b></li>';}).join('')+'</ol>';
+      }
+      if(d.units&&d.units.length){
+        h+='<div class="lbl" style="margin-top:12px">Matching units'+(d.total_matching>d.units.length?' (first '+d.units.length+' of '+fmt(d.total_matching)+')':'')+'</div><div class="askunits">'+d.units.map(function(u){return '<a href="'+esc(u.path)+'"><span class="mono">'+esc(u.pu_code)+'</span> \u00b7 '+esc(u.ward)+' ward, '+esc(u.lga)+', '+esc(u.state)+'</a>';}).join('')+'</div>';
+      }
+      res.innerHTML=h;
+    })
+    .catch(function(){
+      res.innerHTML='<p style="margin:0"><b>Ask service unreachable.</b> The audit pages and downloads work as usual; please try the question again later.</p>';
+    })
+    .finally(function(){btn.disabled=false; btn.textContent='Ask';});
+  });
+})();
+</script>
+
 <div class="padx" style="margin-top:16px">
 
 <div class="card" style="padding:16px 16px 0">
@@ -61,7 +119,7 @@
 <thead><tr><th>Local government</th><th>Expected</th><th>Uploaded</th><th>Missing</th><th>Upload rate</th><th>BVAS share</th><th>Flagged</th></tr></thead>
 <tbody id="lgalist"><tr data-name="Akoko Edo" data-rate="96.68" data-missing="8" data-flagged="220"><td><a class="link" href="lga-3327.html">Akoko Edo</a></td><td class="num">241</td><td class="num">233</td><td class="num">8</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:96.7%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">96.7%</span></div></td><td class="num">22.4%</td><td class="num">220</td></tr><tr data-name="Egor" data-rate="100.00" data-missing="0" data-flagged="418"><td><a class="link" href="lga-3328.html">Egor</a></td><td class="num">436</td><td class="num">436</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">15.6%</td><td class="num">418</td></tr><tr data-name="Esan Central" data-rate="100.00" data-missing="0" data-flagged="114"><td><a class="link" href="lga-3329.html">Esan Central</a></td><td class="num">117</td><td class="num">117</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">3.4%</td><td class="num">114</td></tr><tr data-name="Esan North East" data-rate="100.00" data-missing="0" data-flagged="166"><td><a class="link" href="lga-3330.html">Esan North East</a></td><td class="num">172</td><td class="num">172</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">7.2%</td><td class="num">166</td></tr><tr data-name="Esan South East" data-rate="100.00" data-missing="0" data-flagged="157"><td><a class="link" href="lga-3331.html">Esan South East</a></td><td class="num">160</td><td class="num">160</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">36.2%</td><td class="num">157</td></tr><tr data-name="Esan West" data-rate="100.00" data-missing="0" data-flagged="186"><td><a class="link" href="lga-3332.html">Esan West</a></td><td class="num">200</td><td class="num">200</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">58.5%</td><td class="num">186</td></tr><tr data-name="Etsako Central" data-rate="100.00" data-missing="0" data-flagged="103"><td><a class="link" href="lga-3333.html">Etsako Central</a></td><td class="num">104</td><td class="num">104</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">3.9%</td><td class="num">103</td></tr><tr data-name="Etsako East" data-rate="100.00" data-missing="0" data-flagged="163"><td><a class="link" href="lga-3334.html">Etsako East</a></td><td class="num">166</td><td class="num">166</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">1.2%</td><td class="num">163</td></tr><tr data-name="Etsako West" data-rate="100.00" data-missing="0" data-flagged="315"><td><a class="link" href="lga-3335.html">Etsako West</a></td><td class="num">322</td><td class="num">322</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">1.6%</td><td class="num">315</td></tr><tr data-name="IKPOBA/OKHA" data-rate="100.00" data-missing="0" data-flagged="621"><td><a class="link" href="lga-3337.html">IKPOBA/OKHA</a></td><td class="num">641</td><td class="num">641</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">2.7%</td><td class="num">621</td></tr><tr data-name="Igueben" data-rate="100.00" data-missing="0" data-flagged="70"><td><a class="link" href="lga-3336.html">Igueben</a></td><td class="num">95</td><td class="num">95</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">64.2%</td><td class="num">70</td></tr><tr data-name="Oredo" data-rate="100.00" data-missing="0" data-flagged="600"><td><a class="link" href="lga-3338.html">Oredo</a></td><td class="num">619</td><td class="num">619</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">7.6%</td><td class="num">600</td></tr><tr data-name="Orhionmwon" data-rate="100.00" data-missing="0" data-flagged="251"><td><a class="link" href="lga-3339.html">Orhionmwon</a></td><td class="num">265</td><td class="num">265</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">1.6%</td><td class="num">251</td></tr><tr data-name="Ovia North East" data-rate="100.00" data-missing="0" data-flagged="269"><td><a class="link" href="lga-3340.html">Ovia North East</a></td><td class="num">292</td><td class="num">292</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">2.2%</td><td class="num">269</td></tr><tr data-name="Ovia South West" data-rate="100.00" data-missing="0" data-flagged="183"><td><a class="link" href="lga-3341.html">Ovia South West</a></td><td class="num">195</td><td class="num">195</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">0.5%</td><td class="num">183</td></tr><tr data-name="Owan East" data-rate="100.00" data-missing="0" data-flagged="165"><td><a class="link" href="lga-3342.html">Owan East</a></td><td class="num">189</td><td class="num">189</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">52.4%</td><td class="num">165</td></tr><tr data-name="Owan West" data-rate="100.00" data-missing="0" data-flagged="149"><td><a class="link" href="lga-3343.html">Owan West</a></td><td class="num">151</td><td class="num">151</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">0.7%</td><td class="num">149</td></tr><tr data-name="Uhunmwode" data-rate="100.00" data-missing="0" data-flagged="149"><td><a class="link" href="lga-3344.html">Uhunmwode</a></td><td class="num">154</td><td class="num">154</td><td class="num">0</td><td><div style="display:flex;align-items:center;gap:10px"><div class="minibar" style="flex:1"><div style="width:100.0%;background:#3198DC"></div></div><span class="num" style="font-weight:600;color:#006194">100.0%</span></div></td><td class="num">0.0%</td><td class="num">149</td></tr></tbody></table></div>
 </section>
-<div class="foot">Generated 4 Dec 2026, 07:34 WAT · Source: INEC IReV portal, public data. Original files stay on INEC's servers.</div>
+<div class="foot">Generated 4 Dec 2026, 08:49 WAT · Source: INEC IReV portal, public data. Original files stay on INEC's servers.</div>
 </main>
 </div>
 </div>

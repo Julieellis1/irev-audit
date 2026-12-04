@@ -185,3 +185,15 @@ a.tile{color:#FFFFFF;border-color:transparent}
 .dirtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .dirtools .seg{flex:none}
 .dirtools input[type=search]{flex:1 1 200px;width:auto}
+
+.askform{display:flex;gap:10px;flex-wrap:wrap}
+.askform input[type=text]{flex:1 1 260px;min-height:48px;padding:10px 14px;border:1px solid #BFC7D2;border-radius:12px;background:#FFFFFF;font:inherit;font-size:15px;color:#181C20}
+.askform input[type=text]:focus{outline:2px solid #3198DC;outline-offset:1px;border-color:#3198DC}
+.askform button{min-height:48px}
+.askres{margin-top:14px}
+.askres h3{font-family:'Red Hat Display',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.2px;margin:0 0 10px}
+.askunits{margin-top:6px}
+.askunits a{display:block;padding:9px 0;border-bottom:1px solid #EBEEF4}
+.askunits a:hover{background:#F7F9FF}
+.askgroups{margin:8px 0 0;padding-left:20px}
+.askgroups li{padding:2px 0}
