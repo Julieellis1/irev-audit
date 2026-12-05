@@ -3,7 +3,7 @@
   "title": "IReV Forensic Audit",
   "election": "2023 Presidential election",
   "election_day": "25 Feb 2023",
-  "updated": "5 Dec 2026, 16:05 WAT",
+  "updated": "5 Dec 2026, 18:07 WAT",
   "source": "INEC IReV portal, public data. Original files stay on INEC's servers."
  },
  "national": {
@@ -11,7 +11,7 @@
   "uploaded": 167443,
   "missing": 9403,
   "upload_rate": 94.7,
-  "states_audited": 35,
+  "states_audited": 36,
   "states_total": 37
  },
  "audited_states": [
@@ -27727,13 +27727,831 @@
      "files": 1665
     }
    ]
+  },
+  {
+   "state": "Sokoto",
+   "slug": "sokoto",
+   "state_file": "state-sokoto.html",
+   "flags_file": "flags-sokoto.html",
+   "explore_file": "explore-sokoto.html",
+   "lgas": 23,
+   "expected": 3991,
+   "uploaded": 3422,
+   "upload_rate": 85.7,
+   "flagged": 3300,
+   "examined": 3369,
+   "failed": 53,
+   "bvas_reference_files": 850,
+   "modal_fingerprint_share": 64,
+   "evidence_retained": 1118,
+   "bvas_captures": 850,
+   "other_device": 2519,
+   "no_device": 1401,
+   "flags": {
+    "NO_EXIF": {
+     "count": 1364,
+     "pct": 39.9
+    },
+    "NON_BVAS": {
+     "count": 1118,
+     "pct": 32.7
+    },
+    "LATE_CAPTURE": {
+     "count": 1043,
+     "pct": 30.5
+    },
+    "GPS_PRESENT": {
+     "count": 996,
+     "pct": 29.1
+    },
+    "PRE_POLL_CAPTURE": {
+     "count": 0,
+     "pct": 0.0
+    },
+    "PRE_ELECTION_CAPTURE": {
+     "count": 0,
+     "pct": 0.0
+    },
+    "QUANT_MISMATCH": {
+     "count": 373,
+     "pct": 10.9
+    },
+    "TIME_FIELD_MISMATCH": {
+     "count": 55,
+     "pct": 1.6
+    },
+    "SOFTWARE_ANOMALY": {
+     "count": 31,
+     "pct": 0.9
+    },
+    "EXIF_PROFILE_MISMATCH": {
+     "count": 2,
+     "pct": 0.1
+    },
+    "UPLOAD_CAPTURE_GAP": {
+     "count": 0,
+     "pct": 0.0
+    }
+   },
+   "lga_breakdown": [
+    {
+     "lga": "Binji",
+     "lga_file": "lga-3807.html",
+     "expected": 85,
+     "uploaded": 85,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 67.1
+    },
+    {
+     "lga": "Bodinga",
+     "lga_file": "lga-3808.html",
+     "expected": 181,
+     "uploaded": 180,
+     "missing": 1,
+     "upload_rate": 99.4,
+     "bvas_share": 0.6
+    },
+    {
+     "lga": "DANGE/SHUNI",
+     "lga_file": "lga-3809.html",
+     "expected": 194,
+     "uploaded": 119,
+     "missing": 75,
+     "upload_rate": 61.3,
+     "bvas_share": 45.8
+    },
+    {
+     "lga": "Gada",
+     "lga_file": "lga-3810.html",
+     "expected": 239,
+     "uploaded": 218,
+     "missing": 21,
+     "upload_rate": 91.2,
+     "bvas_share": 26.3
+    },
+    {
+     "lga": "Goronyo",
+     "lga_file": "lga-3811.html",
+     "expected": 172,
+     "uploaded": 162,
+     "missing": 10,
+     "upload_rate": 94.2,
+     "bvas_share": 40.1
+    },
+    {
+     "lga": "Gudu",
+     "lga_file": "lga-3812.html",
+     "expected": 90,
+     "uploaded": 90,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Gwadabawa",
+     "lga_file": "lga-3813.html",
+     "expected": 186,
+     "uploaded": 116,
+     "missing": 70,
+     "upload_rate": 62.4,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Illela",
+     "lga_file": "lga-3814.html",
+     "expected": 210,
+     "uploaded": 186,
+     "missing": 24,
+     "upload_rate": 88.6,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Isa",
+     "lga_file": "lga-3815.html",
+     "expected": 146,
+     "uploaded": 143,
+     "missing": 3,
+     "upload_rate": 97.9,
+     "bvas_share": 56.4
+    },
+    {
+     "lga": "Kebbe",
+     "lga_file": "lga-3817.html",
+     "expected": 113,
+     "uploaded": 55,
+     "missing": 58,
+     "upload_rate": 48.7,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Kware",
+     "lga_file": "lga-3816.html",
+     "expected": 153,
+     "uploaded": 108,
+     "missing": 45,
+     "upload_rate": 70.6,
+     "bvas_share": 26.0
+    },
+    {
+     "lga": "Rabah",
+     "lga_file": "lga-3818.html",
+     "expected": 126,
+     "uploaded": 119,
+     "missing": 7,
+     "upload_rate": 94.4,
+     "bvas_share": 23.5
+    },
+    {
+     "lga": "S/BIRNI",
+     "lga_file": "lga-3819.html",
+     "expected": 232,
+     "uploaded": 197,
+     "missing": 35,
+     "upload_rate": 84.9,
+     "bvas_share": 2.6
+    },
+    {
+     "lga": "Shagari",
+     "lga_file": "lga-3820.html",
+     "expected": 148,
+     "uploaded": 145,
+     "missing": 3,
+     "upload_rate": 98.0,
+     "bvas_share": 21.6
+    },
+    {
+     "lga": "Silame",
+     "lga_file": "lga-3821.html",
+     "expected": 101,
+     "uploaded": 85,
+     "missing": 16,
+     "upload_rate": 84.2,
+     "bvas_share": 12.3
+    },
+    {
+     "lga": "Sokoto North",
+     "lga_file": "lga-3822.html",
+     "expected": 289,
+     "uploaded": 242,
+     "missing": 47,
+     "upload_rate": 83.7,
+     "bvas_share": 43.0
+    },
+    {
+     "lga": "Sokoto South",
+     "lga_file": "lga-3823.html",
+     "expected": 341,
+     "uploaded": 326,
+     "missing": 15,
+     "upload_rate": 95.6,
+     "bvas_share": 47.0
+    },
+    {
+     "lga": "Tambuwal",
+     "lga_file": "lga-3824.html",
+     "expected": 259,
+     "uploaded": 196,
+     "missing": 63,
+     "upload_rate": 75.7,
+     "bvas_share": 3.2
+    },
+    {
+     "lga": "Tangaza",
+     "lga_file": "lga-3825.html",
+     "expected": 139,
+     "uploaded": 119,
+     "missing": 20,
+     "upload_rate": 85.6,
+     "bvas_share": 0.0
+    },
+    {
+     "lga": "Tureta",
+     "lga_file": "lga-3826.html",
+     "expected": 82,
+     "uploaded": 82,
+     "missing": 0,
+     "upload_rate": 100.0,
+     "bvas_share": 30.5
+    },
+    {
+     "lga": "Wamakko",
+     "lga_file": "lga-3827.html",
+     "expected": 259,
+     "uploaded": 257,
+     "missing": 2,
+     "upload_rate": 99.2,
+     "bvas_share": 31.5
+    },
+    {
+     "lga": "Wurno",
+     "lga_file": "lga-3828.html",
+     "expected": 132,
+     "uploaded": 102,
+     "missing": 30,
+     "upload_rate": 77.3,
+     "bvas_share": 17.6
+    },
+    {
+     "lga": "Yabo",
+     "lga_file": "lga-3829.html",
+     "expected": 114,
+     "uploaded": 90,
+     "missing": 24,
+     "upload_rate": 78.9,
+     "bvas_share": 60.0
+    }
+   ],
+   "device_models": [
+    {
+     "model": "EMP2920 (BVAS)",
+     "class": "BVAS",
+     "files": 850
+    },
+    {
+     "model": "Infinix X650D",
+     "class": "Other device",
+     "files": 55
+    },
+    {
+     "model": "Infinix X6816",
+     "class": "Other device",
+     "files": 49
+    },
+    {
+     "model": "Infinix X688B",
+     "class": "Other device",
+     "files": 48
+    },
+    {
+     "model": "Infinix X657C",
+     "class": "Other device",
+     "files": 47
+    },
+    {
+     "model": "Infinix X693",
+     "class": "Other device",
+     "files": 38
+    },
+    {
+     "model": "TECNO BD4h",
+     "class": "Other device",
+     "files": 38
+    },
+    {
+     "model": "Samsung SM-A127F",
+     "class": "Other device",
+     "files": 29
+    },
+    {
+     "model": "Redmi Note 9S",
+     "class": "Other device",
+     "files": 28
+    },
+    {
+     "model": "TECNO KB7",
+     "class": "Other device",
+     "files": 25
+    },
+    {
+     "model": "OPPO A12",
+     "class": "Other device",
+     "files": 24
+    },
+    {
+     "model": "Samsung SM-A217F",
+     "class": "Other device",
+     "files": 24
+    },
+    {
+     "model": "Samsung SM-N960U",
+     "class": "Other device",
+     "files": 24
+    },
+    {
+     "model": "vivo V2035",
+     "class": "Other device",
+     "files": 24
+    },
+    {
+     "model": "Huawei LYA-L09",
+     "class": "Other device",
+     "files": 23
+    },
+    {
+     "model": "TECNO BD4j",
+     "class": "Other device",
+     "files": 22
+    },
+    {
+     "model": "OPPO Reno3 Pro 4G",
+     "class": "Other device",
+     "files": 21
+    },
+    {
+     "model": "OPPO A74",
+     "class": "Other device",
+     "files": 20
+    },
+    {
+     "model": "Infinix X683",
+     "class": "Other device",
+     "files": 19
+    },
+    {
+     "model": "OPPO A30",
+     "class": "Other device",
+     "files": 19
+    },
+    {
+     "model": "Redmi Note 7",
+     "class": "Other device",
+     "files": 18
+    },
+    {
+     "model": "Infinix X6511B",
+     "class": "Other device",
+     "files": 17
+    },
+    {
+     "model": "TECNO CH6",
+     "class": "Other device",
+     "files": 17
+    },
+    {
+     "model": "Infinix X692",
+     "class": "Other device",
+     "files": 16
+    },
+    {
+     "model": "TECNO KF7j",
+     "class": "Other device",
+     "files": 16
+    },
+    {
+     "model": "itel S32",
+     "class": "Other device",
+     "files": 16
+    },
+    {
+     "model": "Samsung SM-A022F",
+     "class": "Other device",
+     "files": 16
+    },
+    {
+     "model": "itel S13",
+     "class": "Other device",
+     "files": 14
+    },
+    {
+     "model": "Gionee GN5005",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Huawei CAM-TL00",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Huawei SLA-AL00",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Infinix X657B",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Motorola Moto G (4)",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Samsung SM-N970F",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Samsung SM-T295",
+     "class": "Other device",
+     "files": 13
+    },
+    {
+     "model": "Infinix X680",
+     "class": "Other device",
+     "files": 12
+    },
+    {
+     "model": "TECNO KD6a",
+     "class": "Other device",
+     "files": 12
+    },
+    {
+     "model": "TECNO KE5",
+     "class": "Other device",
+     "files": 12
+    },
+    {
+     "model": "TECNO LB8a",
+     "class": "Other device",
+     "files": 12
+    },
+    {
+     "model": "Samsung SM-G965F",
+     "class": "Other device",
+     "files": 12
+    },
+    {
+     "model": "HMD Global Nokia 2.2",
+     "class": "Other device",
+     "files": 11
+    },
+    {
+     "model": "Samsung SM-A325F",
+     "class": "Other device",
+     "files": 11
+    },
+    {
+     "model": "TECNO CG6",
+     "class": "Other device",
+     "files": 10
+    },
+    {
+     "model": "Huawei MRD-LX1F",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "Infinix X6819",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "Infinix X665B",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "Infinix X689C",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "TECNO KG6",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "TECNO LC8",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "itel S33",
+     "class": "Other device",
+     "files": 9
+    },
+    {
+     "model": "Infinix X6811",
+     "class": "Other device",
+     "files": 8
+    },
+    {
+     "model": "TECNO CF7",
+     "class": "Other device",
+     "files": 8
+    },
+    {
+     "model": "Infinix X650B",
+     "class": "Other device",
+     "files": 7
+    },
+    {
+     "model": "Samsung SM-N950F",
+     "class": "Other device",
+     "files": 7
+    },
+    {
+     "model": "Apple iPhone X",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "Huawei DIG-L21",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "Huawei TRT-L21A",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "Infinix X623",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "TECNO-W3",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "TECNO BD2p",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "Samsung SM-A207F",
+     "class": "Other device",
+     "files": 6
+    },
+    {
+     "model": "Infinix X652A",
+     "class": "Other device",
+     "files": 5
+    },
+    {
+     "model": "Infinix X689B",
+     "class": "Other device",
+     "files": 5
+    },
+    {
+     "model": "itel W6004",
+     "class": "Other device",
+     "files": 5
+    },
+    {
+     "model": "Xiaomi 220733SFG",
+     "class": "Other device",
+     "files": 5
+    },
+    {
+     "model": "TECNO CG8h",
+     "class": "Other device",
+     "files": 4
+    },
+    {
+     "model": "vivo V2120",
+     "class": "Other device",
+     "files": 4
+    },
+    {
+     "model": "Infinix X604",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "Infinix X626",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "Infinix X657",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "TECNO KC8",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "TECNO KG5k",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "Samsung SM-N960F",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "vivo V2026",
+     "class": "Other device",
+     "files": 3
+    },
+    {
+     "model": "GIONEE S10L",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "HMD Global Nokia 2.1",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Infinix X626B",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Infinix X650",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Infinix X652B",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Oppo A33",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Xiaomi 220333QAG",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Samsung SM-G960F",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "Samsung SM-J415F",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "vivo 2015",
+     "class": "Other device",
+     "files": 2
+    },
+    {
+     "model": "GIONEE S12",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "GiONEE GN5001S",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Huawei ART-L29",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Huawei DLI-AL10",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Huawei SLA-L22",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Infinix X665E",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Infinix X627",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Infinix X652C",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "OPPO A1k",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO KH7",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO CD6j",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO KA7",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO KG5j",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO LA7",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "TECNO LE6",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Xiaomi Mi 9T",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "itel P32",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "itel W6501",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-A107F",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-A125F",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-G930S",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-G950F",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "Samsung SM-G950U",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "vivo 1906",
+     "class": "Other device",
+     "files": 1
+    },
+    {
+     "model": "No device recorded",
+     "class": "No EXIF",
+     "files": 1401
+    }
+   ]
   }
  ],
  "pending_states": [
-  {
-   "state": "Sokoto",
-   "lgas": 23
-  },
   {
    "state": "Zamfara",
    "lgas": 14
